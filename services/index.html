@@ -191,8 +191,18 @@
         </div>
         <div class="kit-signup">
           <p class="deck">Or leave an email for studio notes, and read the free guide, <a href="../guides/7-hooks.html">7 Hooks That Make a 15-Second Ad Stop the Scroll</a>.</p>
-          <script async data-uid="ba98c5e2d3" src="https://new-chapter-ai-studio.kit.com/ba98c5e2d3/index.js"></script>
-          <noscript><p><a href="https://new-chapter-ai-studio.kit.com/ba98c5e2d3">Open the email signup</a>.</p></noscript>
+          <form class="signup-form" action="https://app.kit.com/forms/10251164/subscriptions" method="post">
+            <label>
+              <span>First name</span>
+              <input type="text" name="first_name" autocomplete="given-name" maxlength="100">
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email_address" required autocomplete="email" placeholder="you@example.com">
+            </label>
+            <button class="btn btn-gold" type="submit">Send the guide</button>
+            <p class="consent">By sending this, you agree to email from New Chapter AI Studio, including the free guide. Unsubscribe any time.</p>
+          </form>
           <p class="deck">Email still works: <a href="mailto:hello@newchapteraistudio.com">hello@newchapteraistudio.com</a>.</p>
         </div>
       </div>
