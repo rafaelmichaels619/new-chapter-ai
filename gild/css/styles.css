@@ -885,6 +885,12 @@ h2 {
   margin-inline: auto;
 }
 
+.finale .kit-signup {
+  margin: 1.5rem auto 0;
+  max-width: 28rem;
+  text-align: left;
+}
+
 /* Footer */
 
 .footer {
