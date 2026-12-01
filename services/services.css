@@ -141,8 +141,18 @@
   max-width: 42rem;
 }
 
-.page-services .cta-band .deck {
-  margin-top: 0.45rem;
+.showreel-grid video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+}
+
+.page-services .kit-signup {
+  margin-top: 1.25rem;
+  max-width: 36rem;
 }
 
 @media (min-width: 720px) {

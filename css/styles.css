@@ -417,9 +417,9 @@ a {
 }
 
 .hero h1 {
-  font-size: clamp(2.7rem, 13.2vw, 10.4rem);
+  font-size: clamp(2.4rem, 8.4vw, 7.2rem);
   font-weight: 800;
-  line-height: 0.78;
+  line-height: 0.82;
   letter-spacing: -0.055em;
 }
 
@@ -469,6 +469,7 @@ a {
 .hero-copy > *:nth-child(3) { animation-delay: 0.24s; }
 .hero-copy > *:nth-child(4) { animation-delay: 0.34s; }
 .hero-copy > *:nth-child(5) { animation-delay: 0.44s; }
+.hero-copy > *:nth-child(6) { animation-delay: 0.52s; }
 
 .hero-foot {
   display: flex;
@@ -1030,6 +1031,71 @@ a {
 
 .form-status[data-state="err"] {
   color: var(--err);
+}
+
+.home-pkgs {
+  display: grid;
+  gap: 1rem;
+}
+
+.home-pkg {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.25rem 1.15rem 1.35rem;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+}
+
+.home-pkg h3 {
+  font-size: 1.6rem;
+}
+
+.home-pkg p {
+  color: var(--ink-dim);
+}
+
+.home-pkg .price {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.home-pkg .btn {
+  align-self: flex-start;
+  margin-top: 0.4rem;
+}
+
+.hero-buys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.2rem;
+  margin-top: 1rem;
+  color: var(--gold);
+  font-size: 0.95rem;
+}
+
+.hero-buys a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.hero-buys a:hover {
+  text-decoration: underline;
+}
+
+.kit-signup {
+  margin-top: 1.25rem;
+  max-width: 28rem;
+}
+
+@media (min-width: 800px) {
+  .home-pkgs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .footer {
