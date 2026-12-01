@@ -1,0 +1,188 @@
+/* Services draft. Uses the studio palette: near-black navy field, small gold accents. */
+
+.page-services main {
+  padding: calc(var(--nav-h) + 2.5rem) 0 0;
+}
+
+.svc-hero,
+.svc-section {
+  padding: clamp(2.5rem, 6vw, 4.5rem) var(--pad);
+}
+
+.svc-hero {
+  padding-top: 0.5rem;
+}
+
+.svc-hero h1 {
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  max-width: 12em;
+  margin-bottom: 1rem;
+}
+
+.svc-hero .lede {
+  color: var(--ink-dim);
+  font-size: 1.15rem;
+  max-width: 36rem;
+  margin-bottom: 1.5rem;
+}
+
+.svc-section h2 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  margin-bottom: 0.75rem;
+}
+
+.pkg-grid,
+.steps,
+.showreel-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.pkg {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.3rem 1.2rem 1.4rem;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+
+.pkg h3,
+.steps h3 {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
+.pkg-detail,
+.steps p,
+.svc-faq p {
+  color: var(--ink-dim);
+}
+
+.pkg-price {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.pending {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.pkg .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.showreel-soon {
+  color: var(--ink-dim);
+  font-size: 1.15rem;
+}
+
+[data-showreel="off"] .showreel-grid {
+  display: none;
+}
+
+[data-showreel="on"] .showreel-soon {
+  display: none;
+}
+
+.poster {
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background:
+    radial-gradient(80% 80% at 20% 20%, rgba(224, 192, 136, 0.18), transparent 55%),
+    var(--bg-2);
+}
+
+.slot figcaption {
+  margin-top: 0.45rem;
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.steps li {
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.steps span {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+}
+
+.svc-faq details {
+  border-top: 1px solid var(--line);
+  padding: 0.9rem 0;
+}
+
+.svc-faq details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.svc-faq summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: -0.03em;
+}
+
+.svc-faq p {
+  margin-top: 0.55rem;
+  max-width: 42rem;
+}
+
+.page-services .cta-band .deck {
+  margin-top: 0.45rem;
+}
+
+@media (min-width: 720px) {
+  .pkg-grid,
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .steps li {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+    padding: 0 1rem;
+  }
+
+  .steps li:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .showreel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1000px) {
+  .showreel-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
