@@ -472,8 +472,18 @@
           </a>
         </div>
         <div class="kit-signup" id="signup">
-          <script async data-uid="ba98c5e2d3" src="https://new-chapter-ai-studio.kit.com/ba98c5e2d3/index.js"></script>
-          <noscript><p><a href="https://new-chapter-ai-studio.kit.com/ba98c5e2d3">Open the email signup</a>.</p></noscript>
+          <form class="signup-form" action="https://app.kit.com/forms/10251164/subscriptions" method="post">
+            <label>
+              <span>First name</span>
+              <input type="text" name="first_name" autocomplete="given-name" maxlength="100">
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email_address" required autocomplete="email" placeholder="you@example.com">
+            </label>
+            <button class="btn btn-gold" type="submit">Join the waitlist</button>
+            <p class="consent">By joining, you agree to email from New Chapter AI Studio when Gild is available. Unsubscribe any time.</p>
+          </form>
           <p class="fine">Or write <a href="mailto:hello@newchapteraistudio.com">hello@newchapteraistudio.com</a>.</p>
         </div>
         <p class="fine">Store links, when they exist, are switched on in js/config.js. Until then the badges stay on Coming soon.</p>
