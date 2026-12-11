@@ -474,6 +474,13 @@ body.home .offer.reveal:nth-child(5) { transition-delay: 0.26s; }
 body.home .home-pkg.reveal:nth-child(2) { transition-delay: 0.1s; }
 body.home .home-pkg.reveal:nth-child(3) { transition-delay: 0.18s; }
 body.home .showcase.reveal:nth-child(2) { transition-delay: 0.12s; }
+body.home .showcase.reveal:nth-child(3) { transition-delay: 0.2s; }
+
+@media (min-width: 801px) {
+  body.home .showcase-follow {
+    grid-column: 2;
+  }
+}
 
 body.home .home-pkg {
   position: relative;
