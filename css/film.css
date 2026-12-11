@@ -476,10 +476,18 @@ body.home .home-pkg.reveal:nth-child(3) { transition-delay: 0.18s; }
 body.home .showcase.reveal:nth-child(2) { transition-delay: 0.12s; }
 body.home .showcase.reveal:nth-child(3) { transition-delay: 0.2s; }
 body.home .showcase.reveal:nth-child(4) { transition-delay: 0.28s; }
+body.home .showcase.reveal:nth-child(5) { transition-delay: 0.34s; }
 
 body.home .showcase-player.is-cinema {
   width: 100%;
   aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+}
+
+body.home .showcase-player.is-score {
+  width: 100%;
+  aspect-ratio: 1344 / 768;
   object-fit: contain;
   background: #000;
 }
@@ -493,6 +501,11 @@ body.home .showcase-player.is-cinema {
   body.home .showcase-wide-follow {
     grid-column: 1;
     grid-row: 2;
+  }
+
+  body.home .showcase-span {
+    grid-column: 1 / -1;
+    grid-row: 3;
   }
 }
 
