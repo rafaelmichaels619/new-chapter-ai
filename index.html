@@ -30,6 +30,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&family=Syne:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600&family=Syne:wght@500;600;700;800&display=swap"></noscript>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/film.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -200,8 +201,10 @@
   }
   </script>
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#work">Skip to work</a>
+
+  <div class="film-progress" aria-hidden="true"><span id="film-bar"></span></div>
 
   <header class="nav" id="nav">
     <a class="logo" href="#top">
@@ -224,11 +227,28 @@
     </nav>
   </header>
 
-  <section class="hero" id="top">
+  <nav class="film-timeline" aria-label="Scene timeline">
+    <ol>
+      <li><a href="#top" data-scene-link="top" aria-label="Title, scene 1 of 9"><span class="tl-dot" aria-hidden="true"></span><span class="tl-name">Title</span></a></li>
+      <li><a href="#work" data-scene-link="work" aria-label="Films, scene 2 of 9"><span class="tl-dot" aria-hidden="true"></span><span class="tl-name">Films</span></a></li>
+      <li><a href="#stills" data-scene-link="stills" aria-label="Stills, scene 3 of 9"><span class="tl-dot" aria-hidden="true"></span><span class="tl-name">Stills</span></a></li>
+      <li><a href="#services" data-scene-link="services" aria-label="Services, scene 4 of 9"><span class="tl-dot" aria-hidden="true"></span><span class="tl-name">Services</span></a></li>
+      <li><a href="#process" data-scene-link="process" aria-label="Process, scene 5 of 9"><span class="tl-dot" aria-hidden="true"></span><span class="tl-name">Process</span></a></li>
+      <li><a href="#packages" data-scene-link="packages" aria-label="Packages, scene 6 of 9"><span class="tl-dot" aria-hidden="true"></span><span class="tl-name">Packages</span></a></li>
+      <li><a href="#faq" data-scene-link="faq" aria-label="FAQ, scene 7 of 9"><span class="tl-dot" aria-hidden="true"></span><span class="tl-name">FAQ</span></a></li>
+      <li><a href="#about" data-scene-link="about" aria-label="About, scene 8 of 9"><span class="tl-dot" aria-hidden="true"></span><span class="tl-name">About</span></a></li>
+      <li><a href="#contact" data-scene-link="contact" aria-label="Contact, scene 9 of 9"><span class="tl-dot" aria-hidden="true"></span><span class="tl-name">Contact</span></a></li>
+    </ol>
+  </nav>
+  <p id="scene-live" class="sr-only" aria-live="polite"></p>
+
+  <section class="hero scene scene-title scene-pin" id="top" data-scene="top">
     <!--
       Background slot. Set hero.video in data/media.js for a film,
       or hero.image for a still. Empty = animated backdrop.
     -->
+    <div class="hero-sticky">
+    <div class="hero-bgclip">
     <div class="hero-media" id="hero-media">
       <div class="hero-fallback" aria-hidden="true">
         <span class="blob b1"></span>
@@ -239,6 +259,9 @@
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="grain" aria-hidden="true"></div>
     <div class="hero-frame" aria-hidden="true"></div>
+    <canvas id="starfield" class="starfield" aria-hidden="true"></canvas>
+    <div class="light-sweep" aria-hidden="true"></div>
+    </div>
 
     <div class="hero-content">
       <div class="hero-copy">
@@ -268,40 +291,23 @@
         </a>
       </div>
     </div>
+    </div>
+    <div class="pin-space" aria-hidden="true"></div>
+    <div class="scene-bridge bridge-wipe" aria-hidden="true"><span class="wipe-bar"></span></div>
   </section>
 
   <main>
-    <section class="section" id="packages">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">01 — Packages</p>
-          <h2>Buy an ad. Or a month of them.</h2>
-          <p class="deck">These are the published prices. Custom work is still a quote. <a href="services/">Read the services page</a>, or get the free guide, <a href="guides/7-hooks.html">7 Hooks That Make a 15-Second Ad Stop the Scroll</a>.</p>
-        </header>
-        <div class="home-pkgs">
-          <article class="home-pkg">
-            <h3>Single Ad</h3>
-            <p>One 15-second ad.</p>
-            <p class="price">$75</p>
-            <a class="btn btn-gold" href="https://buy.stripe.com/14AeVfenM4lS6QC5XBaZi00">Buy</a>
-          </article>
-          <article class="home-pkg">
-            <h3>3-Ad Pack</h3>
-            <p>Three ads, planned together.</p>
-            <p class="price">$200</p>
-            <a class="btn btn-gold" href="https://buy.stripe.com/fZu6oJ0wW8C85MygCfaZi01">Buy</a>
-          </article>
-          <article class="home-pkg">
-            <h3>Monthly</h3>
-            <p>Four ads a month.</p>
-            <p class="price">$500/mo</p>
-            <a class="btn btn-gold" href="https://buy.stripe.com/4gM14p7ZobOk2Am99NaZi02">Buy</a>
-          </article>
+    <section class="section scene scene-work" id="work" data-scene="work">
+      <div class="scene-bg" aria-hidden="true">
+        <div class="plate-shift">
+          <picture class="scene-plate">
+            <img src="assets/images/real-estate-tour-poster.jpg" alt="" width="808" height="720" decoding="async" loading="lazy" fetchpriority="low">
+          </picture>
         </div>
+        <div class="scene-shade"></div>
+        <p class="scene-watermark">Films</p>
       </div>
-    </section>
-
-    <section class="section" id="work">
+      <div class="scene-fg">
       <div class="wrap">
         <header class="section-head reveal">
           <p class="eyebrow">02 — Films</p>
@@ -309,7 +315,7 @@
           <p class="deck">The featured films play on the page. Click a frame to play the other films.</p>
         </header>
         <div class="showcase-grid" id="tour">
-          <figure class="showcase">
+          <figure class="showcase reveal">
             <video class="showcase-player is-wide" controls playsinline preload="metadata" poster="assets/images/real-estate-tour-poster.jpg" width="808" height="720" aria-labelledby="tour-title">
               <source src="assets/videos/real-estate-tour.mp4" type="video/mp4">
             </video>
@@ -318,7 +324,7 @@
               <p>A realistic AI presenter walks viewers through a modern home, from an open-plan kitchen to a backyard pool, in 30 seconds.</p>
             </figcaption>
           </figure>
-          <figure class="showcase">
+          <figure class="showcase reveal">
             <video class="showcase-player is-tall" controls playsinline preload="metadata" poster="assets/images/lifestyle-reel-poster.jpg" width="720" height="1280" aria-labelledby="reel-title">
               <source src="assets/videos/lifestyle-reel.mp4" type="video/mp4">
             </video>
@@ -330,9 +336,22 @@
         </div>
         <div id="video-grid" class="video-grid" aria-live="polite"></div>
       </div>
+      </div>
+      <div class="scene-bridge bridge-dissolve" aria-hidden="true"></div>
     </section>
 
-    <section class="section" id="stills">
+    <section class="section scene scene-stills" id="stills" data-scene="stills" data-in="scale">
+      <div class="scene-bg" aria-hidden="true">
+        <div class="plate-shift">
+          <picture class="scene-plate">
+            <source srcset="assets/images/portrait-boardroom-smile.webp" type="image/webp">
+            <img src="assets/images/portrait-boardroom-smile.jpg" alt="" width="1258" height="938" decoding="async" loading="lazy" fetchpriority="low">
+          </picture>
+        </div>
+        <div class="scene-shade"></div>
+        <p class="scene-watermark">Stills</p>
+      </div>
+      <div class="scene-fg">
       <div class="wrap">
         <header class="section-head reveal">
             <p class="eyebrow">03 — Stills</p>
@@ -341,9 +360,22 @@
         </header>
         <div id="image-grid" class="still-grid" aria-live="polite"></div>
       </div>
+      </div>
+      <div class="scene-bridge bridge-scale" aria-hidden="true"><span class="scale-ring"></span></div>
     </section>
 
-    <section class="section" id="services">
+    <section class="section scene scene-services" id="services" data-scene="services">
+      <div class="scene-bg" aria-hidden="true">
+        <div class="plate-shift">
+          <picture class="scene-plate">
+            <img src="assets/images/lifestyle-reel-poster.jpg" alt="" width="720" height="1280" decoding="async" loading="lazy" fetchpriority="low">
+          </picture>
+        </div>
+        <video class="ambient" data-ambient data-src="assets/videos/lifestyle-reel.mp4" muted playsinline loop preload="none" poster="assets/images/lifestyle-reel-poster.jpg" width="720" height="1280" tabindex="-1" aria-hidden="true" disablepictureinpicture></video>
+        <div class="scene-shade"></div>
+        <p class="scene-watermark">Services</p>
+      </div>
+      <div class="scene-fg">
       <div class="wrap">
         <div class="services-layout">
           <div class="services-intro reveal">
@@ -351,31 +383,48 @@
             <h2>AI video ads for US brands.</h2>
             <p class="deck">AI commercial production for small businesses and growing brands. A 15-second ad is $75. Three ads are $200. Four a month is $500. <a href="services/">See the packages</a>.</p>
           </div>
-          <div class="offers reveal">
-            <article class="offer">
+          <div class="offers">
+            <article class="offer reveal">
               <h3>Product and e-commerce ads</h3>
               <p>AI product videos for Shopify and Amazon sellers, plus spots for a launch or a paid campaign. The product stays clear.</p>
             </article>
-            <article class="offer">
+            <article class="offer reveal">
               <h3>AI spokesperson videos</h3>
               <p>A presenter speaking to camera, for an offer, a demo, or an announcement, without booking a reshoot day.</p>
             </article>
-            <article class="offer">
+            <article class="offer reveal">
               <h3>Social ad clips</h3>
               <p>AI UGC-style ads for TikTok and Instagram, plus vertical and square cuts for Reels and Shorts.</p>
             </article>
-            <article class="offer">
+            <article class="offer reveal">
               <h3>Brand films and cinematic spots</h3>
               <p>Cinematic AI ads with a point of view, for a homepage, a campaign, or a brand world.</p>
             </article>
-            <article class="offer">
+            <article class="offer reveal">
               <h3>AI product photography</h3>
               <p>Still frames that match the film, for a site, a catalog, or a paid placement.</p>
             </article>
           </div>
         </div>
+      </div>
+      </div>
+      <div class="scene-bridge bridge-wipe" aria-hidden="true"><span class="wipe-bar"></span></div>
+    </section>
 
-        <header class="section-head process-head reveal" id="process">
+    <section class="section scene scene-process" id="process" data-scene="process">
+      <div class="scene-bg" aria-hidden="true">
+        <div class="plate-shift">
+          <picture class="scene-plate">
+            <source srcset="assets/images/spokesperson-office-poster.webp" type="image/webp">
+            <img src="assets/images/spokesperson-office-poster.jpg" alt="" width="1280" height="720" decoding="async" loading="lazy" fetchpriority="low">
+          </picture>
+        </div>
+        <div class="scene-shade"></div>
+        <p class="scene-watermark">Delivery</p>
+      </div>
+      <div class="scene-fg">
+      <div class="wrap">
+        <header class="section-head process-head reveal">
           <p class="eyebrow">How it works</p>
           <h2>From brief to delivery.</h2>
         </header>
@@ -410,9 +459,61 @@
           <a class="btn btn-gold" href="mailto:hello@newchapteraistudio.com?subject=Quote%20request%20%E2%80%94%20New%20Chapter%20AI%20Studio">Get a quote</a>
         </div>
       </div>
+      </div>
+      <div class="scene-bridge bridge-dissolve" aria-hidden="true"></div>
     </section>
 
-    <section class="section" id="faq">
+    <section class="section scene scene-packages" id="packages" data-scene="packages" data-in="scale">
+      <div class="scene-bg" aria-hidden="true">
+        <div class="scene-orb orb-a"></div>
+        <div class="scene-orb orb-b"></div>
+        <div class="scene-shade shade-soft"></div>
+        <p class="scene-watermark">Packages</p>
+      </div>
+      <div class="scene-fg">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">01 — Packages</p>
+          <h2>Buy an ad. Or a month of them.</h2>
+          <p class="deck">These are the published prices. Custom work is still a quote. <a href="services/">Read the services page</a>, or get the free guide, <a href="guides/7-hooks.html">7 Hooks That Make a 15-Second Ad Stop the Scroll</a>.</p>
+        </header>
+        <div class="home-pkgs">
+          <article class="home-pkg reveal">
+            <h3>Single Ad</h3>
+            <p>One 15-second ad.</p>
+            <p class="price">$75</p>
+            <a class="btn btn-gold" href="https://buy.stripe.com/14AeVfenM4lS6QC5XBaZi00">Buy</a>
+          </article>
+          <article class="home-pkg reveal">
+            <h3>3-Ad Pack</h3>
+            <p>Three ads, planned together.</p>
+            <p class="price">$200</p>
+            <a class="btn btn-gold" href="https://buy.stripe.com/fZu6oJ0wW8C85MygCfaZi01">Buy</a>
+          </article>
+          <article class="home-pkg reveal">
+            <h3>Monthly</h3>
+            <p>Four ads a month.</p>
+            <p class="price">$500/mo</p>
+            <a class="btn btn-gold" href="https://buy.stripe.com/4gM14p7ZobOk2Am99NaZi02">Buy</a>
+          </article>
+        </div>
+      </div>
+      </div>
+      <div class="scene-bridge bridge-fade" aria-hidden="true"></div>
+    </section>
+
+    <section class="section scene scene-faq" id="faq" data-scene="faq">
+      <div class="scene-bg" aria-hidden="true">
+        <div class="plate-shift">
+          <picture class="scene-plate">
+            <source srcset="assets/images/lifestyle-kitchen-selfie.webp" type="image/webp">
+            <img src="assets/images/lifestyle-kitchen-selfie.jpg" alt="" width="680" height="1271" decoding="async" loading="lazy" fetchpriority="low">
+          </picture>
+        </div>
+        <div class="scene-shade"></div>
+        <p class="scene-watermark">Questions</p>
+      </div>
+      <div class="scene-fg">
       <div class="wrap">
         <header class="section-head reveal">
           <p class="eyebrow">05 — FAQ</p>
@@ -458,9 +559,22 @@
           </article>
         </div>
       </div>
+      </div>
+      <div class="scene-bridge bridge-dissolve" aria-hidden="true"></div>
     </section>
 
-    <section class="section" id="about">
+    <section class="section scene scene-about" id="about" data-scene="about">
+      <div class="scene-bg" aria-hidden="true">
+        <div class="plate-shift">
+          <picture class="scene-plate">
+            <source srcset="assets/images/fitness-gym-portrait.webp" type="image/webp">
+            <img src="assets/images/fitness-gym-portrait.jpg" alt="" width="893" height="1600" decoding="async" loading="lazy" fetchpriority="low">
+          </picture>
+        </div>
+        <div class="scene-shade"></div>
+        <p class="scene-watermark">Studio</p>
+      </div>
+      <div class="scene-fg">
       <div class="wrap about-grid">
         <div class="reveal">
           <p class="eyebrow">06 — About</p>
@@ -472,9 +586,22 @@
           <p>For a cinematic ad, write with the brand, the timeline, and any references you already love. A short note is plenty.</p>
         </div>
       </div>
+      </div>
+      <div class="scene-bridge bridge-sweep" aria-hidden="true"><span class="sweep-band"></span></div>
     </section>
 
-    <section class="section" id="contact">
+    <section class="section scene scene-contact" id="contact" data-scene="contact">
+      <div class="scene-bg" aria-hidden="true">
+        <div class="plate-shift">
+          <picture class="scene-plate">
+            <source srcset="assets/images/portrait-executive-suit.webp" type="image/webp">
+            <img src="assets/images/portrait-executive-suit.jpg" alt="" width="658" height="574" decoding="async" loading="lazy" fetchpriority="low">
+          </picture>
+        </div>
+        <div class="scene-shade"></div>
+        <p class="scene-watermark">Contact</p>
+      </div>
+      <div class="scene-fg">
       <div class="wrap contact-layout">
         <div class="reveal">
           <p class="eyebrow">07 — Contact</p>
@@ -506,10 +633,17 @@
           <a class="btn btn-gold" href="mailto:hello@newchapteraistudio.com?subject=Quote%20request%20%E2%80%94%20New%20Chapter%20AI%20Studio">Get a quote</a>
         </div>
       </div>
+      </div>
+      <div class="scene-bridge bridge-fade" aria-hidden="true"></div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer scene scene-credits" id="credits">
+    <div class="scene-bg" aria-hidden="true">
+      <div class="scene-orb orb-a"></div>
+      <div class="scene-shade shade-soft"></div>
+    </div>
+    <div class="scene-fg">
     <div class="wrap footer-inner">
       <a class="logo" href="#top">
         <span class="logo-mark" aria-hidden="true">NC</span>
@@ -524,6 +658,7 @@
         <a href="terms.html">Terms</a>
         <a class="to-top" href="#top">Back to top</a>
       </nav>
+    </div>
     </div>
   </footer>
 
@@ -551,6 +686,7 @@
 
   <script src="data/media.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/film.js"></script>
   <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4767ca6e1e7e48c88de292ce6e66c8ca"}'></script>
 </body>
 </html>
