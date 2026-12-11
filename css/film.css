@@ -475,10 +475,24 @@ body.home .home-pkg.reveal:nth-child(2) { transition-delay: 0.1s; }
 body.home .home-pkg.reveal:nth-child(3) { transition-delay: 0.18s; }
 body.home .showcase.reveal:nth-child(2) { transition-delay: 0.12s; }
 body.home .showcase.reveal:nth-child(3) { transition-delay: 0.2s; }
+body.home .showcase.reveal:nth-child(4) { transition-delay: 0.28s; }
+
+body.home .showcase-player.is-cinema {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+}
 
 @media (min-width: 801px) {
   body.home .showcase-follow {
     grid-column: 2;
+    grid-row: 2;
+  }
+
+  body.home .showcase-wide-follow {
+    grid-column: 1;
+    grid-row: 2;
   }
 }
 
