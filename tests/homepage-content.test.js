@@ -112,9 +112,9 @@ function has(needle) {
   'name="email_address"',
   "Send the guide",
   "Get a USD quote for an AI video ad.",
-  "https://buy.stripe.com/14AeVfenM4lS6QC5XBaZi00",
-  "https://buy.stripe.com/fZu6oJ0wW8C85MygCfaZi01",
-  "https://buy.stripe.com/4gM14p7ZobOk2Am99NaZi02",
+  "https://buy.stripe.com/dRmfZa8avgnC7lFbGyc3m00",
+  "https://buy.stripe.com/5kQ3coduP8Va49tdOGc3m01",
+  "https://buy.stripe.com/9B6fZafCXgnC5dxfWOc3m02",
   "mailto:hello@newchapteraistudio.com?subject=Quote%20request%20%E2%80%94%20New%20Chapter%20AI%20Studio",
   "© 2026 New Chapter AI Studio LLC",
   'href="gild/"',
@@ -130,9 +130,9 @@ function has(needle) {
   "js/main.js"
 ].forEach(has);
 
-assert.strictEqual((html.match(/14AeVfenM4lS6QC5XBaZi00/g) || []).length, 3);
-assert.strictEqual((html.match(/fZu6oJ0wW8C85MygCfaZi01/g) || []).length, 2);
-assert.strictEqual((html.match(/4gM14p7ZobOk2Am99NaZi02/g) || []).length, 2);
+assert.strictEqual((html.match(/dRmfZa8avgnC7lFbGyc3m00/g) || []).length, 3);
+assert.strictEqual((html.match(/5kQ3coduP8Va49tdOGc3m01/g) || []).length, 2);
+assert.strictEqual((html.match(/9B6fZafCXgnC5dxfWOc3m02/g) || []).length, 2);
 assert.strictEqual((html.match(/Get a quote/g) || []).length, 2);
 assert.strictEqual((html.match(/7 Hooks That Make a 15-Second Ad Stop the Scroll/g) || []).length, 2);
 
